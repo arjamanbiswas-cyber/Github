@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💘</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  background: linear-gradient(135deg,#ff5f9e,#ff9a9e);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:white;
+}
+
+/* Screens */
+.screen{
+  display:none;
+  text-align:center;
+  animation:fade 1s ease;
+}
+
+.active{ display:block; }
+
+h1{ font-size:2.7rem; margin-bottom:20px; }
+p{ font-size:1.2rem; margin-bottom:25px; }
+
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  font-size:1.1rem;
+  cursor:pointer;
+  margin:10px;
+}
+
+.yes{
+  background:white;
+  color:#ff2f6d;
+  font-weight:bold;
+}
+
+.no{
+  background:#ff2f6d;
+  color:white;
+  position:absolute;
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  top:-10px;
+  font-size:20px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform: translateY(110vh);
+    opacity:0;
+  }
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="music" loop>
+  <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Scott_Holmes_Music/Romantic/Scott_Holmes_Music_-_01_-_Our_Big_Adventure.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Screen 1 -->
+<div class="screen active" id="s1">
+  <h1>Welcome 💖</h1>
+  <p>Someone has a question for you...</p>
+  <button class="yes" onclick="go(2)">Continue</button>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen" id="s2">
+  <h1>HAPPY VALENTINE</h1>
+  <h1>MY LOVE ❤️</h1>
+  <button class="yes" onclick="go(3)">Next</button>
+</div>
+
+<!-- Screen 3 -->
+<div class="screen" id="s3">
+  <h1>Will you be my Valentine? 💘</h1>
+  <button class="yes" onclick="accept()">YES 💞</button>
+  <button class="no" id="no">NO 😏</button>
+</div>
+
+<!-- Screen 4 -->
+<div class="screen" id="s4">
+  <h1>You said YES 💖</h1>
+  <p>Luckiest person alive fr 😌</p>
+  <p>🌹 Roses • 💕 Love • ❤️ Forever</p>
+  <h2>Happy Valentine’s Day 💝</h2>
+</div>
+
+<script>
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+}
+
+function accept(){
+  go(4);
+  document.getElementById("music").play();
+  startHearts();
+}
+
+/* No button trolling 😈 */
+const no = document.getElementById("no");
+no.addEventListener("mouseover", ()=>{
+  no.style.left = Math.random()*(window.innerWidth-100)+"px";
+  no.style.top = Math.random()*(window.innerHeight-50)+"px";
+});
+
+/* Heart confetti */
+function startHearts(){
+  setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.animationDuration = (Math.random()*2+3)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),5000);
+  },300);
+}
+</script>
+
+</body>
+</html>
